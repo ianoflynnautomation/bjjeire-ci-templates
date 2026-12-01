@@ -40,7 +40,7 @@ outputs:
 runs:
   using: 'composite'
   steps:
-    - uses: oras-project/setup-oras@1d808f7d7f6995cc68b7bf507bfe5c5446e1dc9d  # v2.0.1
+    - uses: oras-project/setup-oras@ac735097e22fe643015b0d19645f7c9a69942128  # v2.0.4
 
     - name: Pull published baseline contract
       id: baseline
@@ -110,7 +110,7 @@ runs:
 
     - name: Compare against published baseline
       if: steps.baseline.outputs.skip != 'true'
-      uses: oasdiff/oasdiff-action/breaking@2649ebe137aeb72a95707671204e829f86e091fc  # v0.1.13
+      uses: oasdiff/oasdiff-action/breaking@533dbf3adf9462a3f4fe58bd61231c977d837342  # v0.2.3
       with:
         base: ${{ steps.baseline.outputs.base_spec }}
         revision: ${{ inputs.current-spec }}

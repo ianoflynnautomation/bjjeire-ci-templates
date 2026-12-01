@@ -52,26 +52,26 @@ runs:
 
     - name: Setup Flux CLI
       if: inputs.flux-version != ''
-      uses: fluxcd/flux2/action@889be9d6cc8afa8ed639e1e1ba4ab678e3b38d8c  # v2.9.4
+      uses: fluxcd/flux2/action@23dcfe98fe672acdf44ecd9c60cbac41b57f5de8  # v2.10.1
       with:
         version: ${{ inputs.flux-version }}
         token: ${{ inputs.token }}
 
     - name: Setup Kustomize
       if: inputs.kustomize-version != ''
-      uses: fluxcd/pkg/actions/kustomize@dfc427c54394de76e0053c2eba45699fad01c3b4  # main @ 2026-06-29 (fluxcd/pkg publishes no actions/* tags)
+      uses: fluxcd/pkg/actions/kustomize@3a999db026f7c9e0a9c91083bbc071cec61e415c  # main @ 2026-06-29 (fluxcd/pkg publishes no actions/* tags)
       with:
         version: ${{ inputs.kustomize-version }}
 
     - name: Setup kubeconform
       if: inputs.kubeconform-version != ''
-      uses: fluxcd/pkg/actions/kubeconform@dfc427c54394de76e0053c2eba45699fad01c3b4  # main @ 2026-06-29 (fluxcd/pkg publishes no actions/* tags)
+      uses: fluxcd/pkg/actions/kubeconform@3a999db026f7c9e0a9c91083bbc071cec61e415c  # main @ 2026-06-29 (fluxcd/pkg publishes no actions/* tags)
       with:
         version: ${{ inputs.kubeconform-version }}
 
     - name: Setup Helm
       if: inputs.helm-version != ''
-      uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310  # v5.0.1
+      uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e  # v5.1.0
       with:
         version: ${{ steps.normalize.outputs.helm-version }}
 
