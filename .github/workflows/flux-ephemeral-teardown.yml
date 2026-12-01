@@ -95,7 +95,7 @@ jobs:
       namespace: ${{ steps.del.outputs.namespace }}
     steps:
       - name: Log in to AKS
-        uses: ianoflynnautomation/bjjeire-ci-templates/actions/azure-aks-login@a9bc3cb4b8ea83909408c94409b9de360160b96b  # v1.8.0
+        uses: ianoflynnautomation/bjjeire-ci-templates/actions/azure-aks-login@c6b3e1c261b62f0eb11868f8df2830002020380b  # v1.9.0
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
